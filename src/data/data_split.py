@@ -18,20 +18,23 @@ def main():
     # 1. Chargement du dataset
     df = pd.read_csv(input_filepath)
 
-    # 2. Séparation features / cible (silica_concentrate est la dernière colonne)
+    # 2. Suppression des colonnes non numériques (ex: 'date')
+    df = df.select_dtypes(include=["number"])
+
+    # 3. Séparation features / cible (silica_concentrate est la dernière colonne)
     target_col = "silica_concentrate"
     X = df.drop(columns=[target_col])
     y = df[target_col]
 
-    # 3. Découpage train / test
+    # 4. Découpage train / test
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42
     )
 
-    # 4. Création du dossier de sortie si inexistant
+    # 5. Création du dossier de sortie si inexistant
     os.makedirs(output_folderpath, exist_ok=True)
 
-    # 5. Sauvegarde des 4 fichiers CSV
+    # 6. Sauvegarde des 4 fichiers CSV
     datasets = {
         "X_train": X_train,
         "X_test": X_test,

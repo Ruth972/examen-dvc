@@ -1,4 +1,4 @@
 [core]
-    remote = remote_storage
-['remote "remote_storage"']
-    url = ../../dvc_remote
+    remote = origin
+['remote "origin"']
+    url = https://dagshub.com/Ruth972/examen-dvc.dvc
